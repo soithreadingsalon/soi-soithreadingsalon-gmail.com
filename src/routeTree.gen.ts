@@ -34,6 +34,7 @@ import { Route as SoiIndexRouteImport } from './routes/soi.index'
 import { Route as SoiAppointmentsRouteImport } from './routes/soi.appointments'
 import { Route as SoiAppointmentsBackupRouteImport } from './routes/soi.appointments-backup'
 import { Route as SoiDashboardRouteImport } from './routes/soi.dashboard'
+import { Route as SoiExportRouteImport } from './routes/soi.export'
 import { Route as SoiGalleryRouteImport } from './routes/soi.gallery'
 import { Route as SoiInquiriesRouteImport } from './routes/soi.inquiries'
 import { Route as SoiLoginRouteImport } from './routes/soi.login'
@@ -176,6 +177,11 @@ const SoiDashboardRoute = SoiDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => SoiRoute,
 } as any)
+const SoiExportRoute = SoiExportRouteImport.update({
+  id: '/export',
+  path: '/export',
+  getParentRoute: () => SoiRoute,
+} as any)
 const SoiGalleryRoute = SoiGalleryRouteImport.update({
   id: '/gallery',
   path: '/gallery',
@@ -253,6 +259,7 @@ export interface FileRoutesByFullPath {
   '/soi/appointments': typeof SoiAppointmentsRoute
   '/soi/appointments-backup': typeof SoiAppointmentsBackupRoute
   '/soi/dashboard': typeof SoiDashboardRoute
+  '/soi/export': typeof SoiExportRoute
   '/soi/gallery': typeof SoiGalleryRoute
   '/soi/inquiries': typeof SoiInquiriesRoute
   '/soi/login': typeof SoiLoginRoute
@@ -287,6 +294,7 @@ export interface FileRoutesByTo {
   '/soi/appointments': typeof SoiAppointmentsRoute
   '/soi/appointments-backup': typeof SoiAppointmentsBackupRoute
   '/soi/dashboard': typeof SoiDashboardRoute
+  '/soi/export': typeof SoiExportRoute
   '/soi/gallery': typeof SoiGalleryRoute
   '/soi/inquiries': typeof SoiInquiriesRoute
   '/soi/login': typeof SoiLoginRoute
@@ -325,6 +333,7 @@ export interface FileRoutesById {
   '/soi/appointments': typeof SoiAppointmentsRoute
   '/soi/appointments-backup': typeof SoiAppointmentsBackupRoute
   '/soi/dashboard': typeof SoiDashboardRoute
+  '/soi/export': typeof SoiExportRoute
   '/soi/gallery': typeof SoiGalleryRoute
   '/soi/inquiries': typeof SoiInquiriesRoute
   '/soi/login': typeof SoiLoginRoute
@@ -364,6 +373,7 @@ export interface FileRouteTypes {
     | '/soi/appointments'
     | '/soi/appointments-backup'
     | '/soi/dashboard'
+    | '/soi/export'
     | '/soi/gallery'
     | '/soi/inquiries'
     | '/soi/login'
@@ -398,6 +408,7 @@ export interface FileRouteTypes {
     | '/soi/appointments'
     | '/soi/appointments-backup'
     | '/soi/dashboard'
+    | '/soi/export'
     | '/soi/gallery'
     | '/soi/inquiries'
     | '/soi/login'
@@ -435,6 +446,7 @@ export interface FileRouteTypes {
     | '/soi/appointments'
     | '/soi/appointments-backup'
     | '/soi/dashboard'
+    | '/soi/export'
     | '/soi/gallery'
     | '/soi/inquiries'
     | '/soi/login'
@@ -638,6 +650,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof SoiDashboardRouteImport
       parentRoute: typeof SoiRoute
     }
+    '/soi/export': {
+      id: '/soi/export'
+      path: '/export'
+      fullPath: '/soi/export'
+      preLoaderRoute: typeof SoiExportRouteImport
+      parentRoute: typeof SoiRoute
+    }
     '/soi/gallery': {
       id: '/soi/gallery'
       path: '/gallery'
@@ -756,6 +775,7 @@ interface SoiRouteChildren {
   SoiAppointmentsRoute: typeof SoiAppointmentsRoute
   SoiAppointmentsBackupRoute: typeof SoiAppointmentsBackupRoute
   SoiDashboardRoute: typeof SoiDashboardRoute
+  SoiExportRoute: typeof SoiExportRoute
   SoiGalleryRoute: typeof SoiGalleryRoute
   SoiInquiriesRoute: typeof SoiInquiriesRoute
   SoiLoginRoute: typeof SoiLoginRoute
@@ -769,6 +789,7 @@ const SoiRouteChildren: SoiRouteChildren = {
   SoiAppointmentsRoute: SoiAppointmentsRoute,
   SoiAppointmentsBackupRoute: SoiAppointmentsBackupRoute,
   SoiDashboardRoute: SoiDashboardRoute,
+  SoiExportRoute: SoiExportRoute,
   SoiGalleryRoute: SoiGalleryRoute,
   SoiInquiriesRoute: SoiInquiriesRoute,
   SoiLoginRoute: SoiLoginRoute,
