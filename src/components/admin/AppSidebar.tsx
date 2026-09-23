@@ -9,6 +9,7 @@ import {
   Tag,
   Image as ImageIcon,
   Settings,
+  DatabaseBackup,
   ExternalLink,
 } from "lucide-react";
 import {
@@ -29,7 +30,7 @@ import { Logo } from "@/components/Logo";
 import { supabase } from "@/integrations/supabase/client";
 
 type NavItem = {
-  to: "/soi/dashboard" | "/soi/appointments" | "/soi/appointments-backup" | "/soi/inquiries" | "/soi/services" | "/soi/offers" | "/soi/gallery" | "/soi/settings";
+  to: "/soi/dashboard" | "/soi/appointments" | "/soi/appointments-backup" | "/soi/inquiries" | "/soi/services" | "/soi/offers" | "/soi/gallery" | "/soi/settings" | "/soi/export";
   label: string;
   icon: React.ComponentType<{ className?: string }>;
   badgeKey?: "today" | "unread";
@@ -53,7 +54,13 @@ const GROUPS: { label: string; items: NavItem[] }[] = [
       { to: "/soi/gallery", label: "Gallery", icon: ImageIcon },
     ],
   },
-  { label: "Configuration", items: [{ to: "/soi/settings", label: "Settings", icon: Settings }] },
+  {
+    label: "Configuration",
+    items: [
+      { to: "/soi/settings", label: "Settings", icon: Settings },
+      { to: "/soi/export", label: "Export data", icon: DatabaseBackup },
+    ],
+  },
 ];
 
 export function AppSidebar() {
