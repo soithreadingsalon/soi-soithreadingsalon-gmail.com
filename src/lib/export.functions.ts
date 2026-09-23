@@ -68,7 +68,7 @@ export const exportDatabase = createServerFn({ method: "POST" })
           .order(pk as any, { ascending: true })
           .range(from, from + PAGE - 1);
         if (error) throw new Error(`Could not read ${table}: ${error.message}`);
-        const rows = (data ?? []) as Record<string, unknown>[];
+        const rows = (data ?? []) as unknown as Record<string, unknown>[];
         if (rows.length === 0) break;
 
         const cols = Object.keys(rows[0]!);
