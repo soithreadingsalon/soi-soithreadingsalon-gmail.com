@@ -351,6 +351,25 @@ drop policy if exists "Admins can manage roles" on public.user_roles;
 create policy "Admins can manage roles" on public.user_roles
   for all to authenticated using (public.has_role(auth.uid(), 'admin'))
   with check (public.has_role(auth.uid(), 'admin'));
+
+-- ============================================================
+-- STORAGE BUCKETS (image folders). Files themselves are not included;
+-- existing image links keep pointing at the original storage host.
+-- ============================================================
+insert into storage.buckets (id, name, public) values
+  ('gallery-images', 'gallery-images', true),
+  ('offer-images', 'offer-images', true),
+  ('site-assets', 'site-assets', true)
+on conflict (id) do nothing;
+
+drop policy if exists "Public read salon images" on storage.objects;
+create policy "Public read salon images" on storage.objects
+  for select using (bucket_id in ('gallery-images','offer-images','site-assets'));
+drop policy if exists "Admins manage salon images" on storage.objects;
+create policy "Admins manage salon images" on storage.objects
+  for all to authenticated
+  using (bucket_id in ('gallery-images','offer-images','site-assets') and public.has_role(auth.uid(), 'admin'))
+  with check (bucket_id in ('gallery-images','offer-images','site-assets') and public.has_role(auth.uid(), 'admin'));
 `;
 
 /** Tables exported, in a safe import order. */
