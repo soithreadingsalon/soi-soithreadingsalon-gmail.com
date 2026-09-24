@@ -108,6 +108,11 @@ function ExportData() {
         not part of the file; re-create the admin logins in the new database first, then the admin
         role records will match up.
       </p>
+      <p className="mt-3 text-sm text-muted-foreground max-w-2xl">
+        Photos for the Gallery and Offers are not inside the file. The file creates the empty image
+        folders, and existing photo links keep loading from this site. If you move away fully,
+        re-upload the photos from the admin Gallery and Offers pages in the new site.
+      </p>
     </AdminPage>
   );
 }
