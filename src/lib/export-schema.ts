@@ -245,7 +245,12 @@ alter table public.user_roles enable row level security;
 
 drop policy if exists "Anyone can submit an appointment" on public.appointments;
 create policy "Anyone can submit an appointment" on public.appointments
-  for insert to anon, authenticated with check (true);
+  for insert to anon, authenticated with check (
+    status = 'new'
+    and internal_notes is null
+    and google_event_id is null
+    and calendar_synced_at is null
+  );
 drop policy if exists "Admins can read appointments" on public.appointments;
 create policy "Admins can read appointments" on public.appointments
   for select to authenticated using (public.has_role(auth.uid(), 'admin'));
@@ -269,7 +274,11 @@ create policy "Admins can restore (delete backup)" on public.appointments_delete
 
 drop policy if exists "Anyone can submit an inquiry" on public.inquiries;
 create policy "Anyone can submit an inquiry" on public.inquiries
-  for insert to anon, authenticated with check (true);
+  for insert to anon, authenticated with check (
+    read = false
+    and notes is null
+    and notified_at is null
+  );
 drop policy if exists "Admins can read inquiries" on public.inquiries;
 create policy "Admins can read inquiries" on public.inquiries
   for select to authenticated using (public.has_role(auth.uid(), 'admin'));
