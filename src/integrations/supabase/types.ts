@@ -31,6 +31,7 @@ export type Database = {
           service_category: string | null
           status: string
         }
+        ComputedFields: never
         Insert: {
           calendar_synced_at?: string | null
           created_at?: string
@@ -85,6 +86,7 @@ export type Database = {
           service_category: string | null
           status: string | null
         }
+        ComputedFields: never
         Insert: {
           backup_id?: string
           calendar_synced_at?: string | null
@@ -134,6 +136,7 @@ export type Database = {
           image_url: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           caption?: string | null
           category: string
@@ -167,6 +170,7 @@ export type Database = {
           read: boolean
           service_interest: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string | null
@@ -211,6 +215,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           active?: boolean
           created_at?: string
@@ -248,6 +253,7 @@ export type Database = {
           session_id: string | null
           user_agent: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -278,6 +284,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           category: string
           created_at?: string
@@ -324,6 +331,7 @@ export type Database = {
           tagline: string
           website: string
         }
+        ComputedFields: never
         Insert: {
           about_text?: string
           address?: string
@@ -375,6 +383,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -395,7 +404,7 @@ export type Database = {
     }
     Functions: {
       get_public_hours: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           hours_saturday: string
           hours_sunday: string
